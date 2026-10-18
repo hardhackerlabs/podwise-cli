@@ -8,6 +8,7 @@ Podwise transforms hours of podcasts into transcripts, summaries, outlines, Q&A,
 
 - 🤖 Looking for ready-to-use agent skills? Jump to [Agent Skills](#agent-skills) →
 - 🔌 Looking for mcp server? Jump to [MCP Server](#mcp-server) →
+- 🧩 Prefer a hosted MCP server, or a Claude Code / Codex plugin? See [**hardhackerlabs/podwise-plugin**](https://github.com/hardhackerlabs/podwise-plugin) →
 
 ## Installation
 
@@ -159,6 +160,14 @@ npx skills add hardhackerlabs/podwise-cli
 You can also build your own skills on top of the `podwise` CLI to create custom workflows that fit your needs.
 
 ## MCP Server
+
+> **Hosted alternative — no local process.** The same Podwise MCP server is also available as a remote
+> endpoint at `https://mcp.podwise.ai/mcp` (Streamable HTTP, OAuth 2.1), packaged together with the Podwise
+> agent skill in [**hardhackerlabs/podwise-plugin**](https://github.com/hardhackerlabs/podwise-plugin).
+> That plugin is listed in [Anthropic's plugin directory](https://claude.ai) and on the official MCP Registry
+> as `io.github.hardhackerlabs/podwise` ([`server.json`](https://github.com/hardhackerlabs/podwise-plugin/blob/main/server.json)).
+> It exposes 38 tools, including `search_episodes`, `get_episode_transcript`, `get_episode_summary`,
+> `ask_podwise`, `translate_episode` and `export_episode_markdown`.
 
 Podwise exposes all its capabilities as an [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server, allowing AI assistants (Gemini CLI, Claude Desktop, Cursor, etc.) to search episodes, process media, and retrieve AI-generated content directly as tools.
 
