@@ -146,25 +146,25 @@ func TestDenestListContinuations(t *testing.T) {
 				"\n" +
 				"   **00:03:41**\n" +
 				"\n" +
-				"   \"Everyone is trying to build...\" [citation:1](https://podwise.ai/dashboard/episodes/1)\n" +
+				"   \"Everyone is trying to build...\" [citation:1](https://web.podwise.ai/episodes/1)\n" +
 				"\n" +
 				"10. **Matt Bornstein** — What Is an AI Agent?\n" +
 				"\n" +
 				"    **00:34:42**\n" +
 				"\n" +
-				"    \"I will actually bet on multimodality...\" [citation:12](https://podwise.ai/dashboard/episodes/2)\n",
+				"    \"I will actually bet on multimodality...\" [citation:12](https://web.podwise.ai/episodes/2)\n",
 			want: "Found 20 insights:\n\n" +
 				"1. **Andrej Karpathy** — Making AI accessible\n" +
 				"\n" +
 				"**00:03:41**\n" +
 				"\n" +
-				"\"Everyone is trying to build...\" [citation:1](https://podwise.ai/dashboard/episodes/1)\n" +
+				"\"Everyone is trying to build...\" [citation:1](https://web.podwise.ai/episodes/1)\n" +
 				"\n" +
 				"10. **Matt Bornstein** — What Is an AI Agent?\n" +
 				"\n" +
 				"**00:34:42**\n" +
 				"\n" +
-				"\"I will actually bet on multimodality...\" [citation:12](https://podwise.ai/dashboard/episodes/2)\n",
+				"\"I will actually bet on multimodality...\" [citation:12](https://web.podwise.ai/episodes/2)\n",
 		},
 	}
 

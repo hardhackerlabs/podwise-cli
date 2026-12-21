@@ -28,7 +28,7 @@ var processCmd = &cobra.Command{
 (transcription and analysis).
 
 Accepted inputs:
-  https://podwise.ai/dashboard/episodes/<id>               Podwise episode
+  https://web.podwise.ai/episodes/<id>                     Podwise episode
   https://www.xiaoyuzhoufm.com/episode/<id>                Xiaoyuzhou episode
   https://www.youtube.com/watch?v=<id>                     YouTube video
   https://youtu.be/<id>                                    YouTube short URL
@@ -45,7 +45,7 @@ Status values:
   processing  transcription and AI analysis is in progress
   done        processing is complete; use "podwise get" to fetch results`,
 
-	Example: `  podwise process https://podwise.ai/dashboard/episodes/7360326
+	Example: `  podwise process https://web.podwise.ai/episodes/7360326
   podwise process https://www.xiaoyuzhoufm.com/episode/abc123
   podwise process https://www.youtube.com/watch?v=d0-Gn_Bxf8s
   podwise process https://youtu.be/d0-Gn_Bxf8s

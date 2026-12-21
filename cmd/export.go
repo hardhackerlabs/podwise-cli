@@ -16,9 +16,9 @@ var exportCmd = &cobra.Command{
 	Use:   "export <subcommand>",
 	Short: "Export episode content to external services",
 	Long:  "Export AI-generated episode content to external services like Notion, Readwise, Obsidian, and others.",
-	Example: `  podwise export notion https://podwise.ai/dashboard/episodes/7360326
-  podwise export readwise https://podwise.ai/dashboard/episodes/7360326
-  podwise export obsidian https://podwise.ai/dashboard/episodes/7360326`,
+	Example: `  podwise export notion https://web.podwise.ai/episodes/7360326
+  podwise export readwise https://web.podwise.ai/episodes/7360326
+  podwise export obsidian https://web.podwise.ai/episodes/7360326`,
 }
 
 // Notion export flags
@@ -49,11 +49,11 @@ var exportNotionCmd = &cobra.Command{
 	Long: `Export a processed episode's content to your connected Notion workspace.
 
 Requires Notion to be connected and configured in Podwise settings.
-Visit https://podwise.ai/dashboard/settings to set up Notion integration.
+Visit https://web.podwise.ai/connections to set up Notion integration.
 
 The command creates a new page in your configured Notion database with the episode content.`,
-	Example: `  podwise export notion https://podwise.ai/dashboard/episodes/7360326
-  podwise export notion https://podwise.ai/dashboard/episodes/7360326 --lang Chinese`,
+	Example: `  podwise export notion https://web.podwise.ai/episodes/7360326
+  podwise export notion https://web.podwise.ai/episodes/7360326 --lang Chinese`,
 	Args: cobra.ExactArgs(1),
 	RunE: runExportNotion,
 }
@@ -131,12 +131,12 @@ var exportReadwiseCmd = &cobra.Command{
 	Long: `Export a processed episode's content to your connected Readwise Reader account.
 
 Requires Readwise API token to be configured in Podwise settings.
-Visit https://podwise.ai/dashboard/settings to set up Readwise integration.
+Visit https://web.podwise.ai/connections to set up Readwise integration.
 
 The command creates a new document in your Readwise Reader with the episode content.`,
-	Example: `  podwise export readwise https://podwise.ai/dashboard/episodes/7360326
-  podwise export readwise https://podwise.ai/dashboard/episodes/7360326 --location later
-  podwise export readwise https://podwise.ai/dashboard/episodes/7360326 --lang Chinese`,
+	Example: `  podwise export readwise https://web.podwise.ai/episodes/7360326
+  podwise export readwise https://web.podwise.ai/episodes/7360326 --location later
+  podwise export readwise https://web.podwise.ai/episodes/7360326 --lang Chinese`,
 	Args: cobra.ExactArgs(1),
 	RunE: runExportReadwise,
 }
@@ -200,9 +200,9 @@ The vault is located automatically from Obsidian's configuration file
 
 If no vault can be found the .md file is written to the current directory
 with instructions for manual import.`,
-	Example: `  podwise export obsidian https://podwise.ai/dashboard/episodes/7360326
-  podwise export obsidian https://podwise.ai/dashboard/episodes/7360326 --lang Chinese
-  podwise export obsidian https://podwise.ai/dashboard/episodes/7360326 --folder Podcasts/2026`,
+	Example: `  podwise export obsidian https://web.podwise.ai/episodes/7360326
+  podwise export obsidian https://web.podwise.ai/episodes/7360326 --lang Chinese
+  podwise export obsidian https://web.podwise.ai/episodes/7360326 --folder Podcasts/2026`,
 	Args: cobra.ExactArgs(1),
 	RunE: runExportObsidian,
 }
@@ -263,9 +263,9 @@ var exportMarkdownCmd = &cobra.Command{
 
 The file is written to the current directory by default. Use --output to
 specify a different destination directory.`,
-	Example: `  podwise export markdown https://podwise.ai/dashboard/episodes/7360326
-  podwise export markdown https://podwise.ai/dashboard/episodes/7360326 --lang Chinese
-  podwise export markdown https://podwise.ai/dashboard/episodes/7360326 --output ~/notes/podcasts`,
+	Example: `  podwise export markdown https://web.podwise.ai/episodes/7360326
+  podwise export markdown https://web.podwise.ai/episodes/7360326 --lang Chinese
+  podwise export markdown https://web.podwise.ai/episodes/7360326 --output ~/notes/podcasts`,
 	Args: cobra.ExactArgs(1),
 	RunE: runExportMarkdown,
 }

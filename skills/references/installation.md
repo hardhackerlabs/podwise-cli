@@ -76,5 +76,5 @@ If the install is healthy, `podwise --help` should print command usage and `podw
 ## Troubleshooting
 
 - If `podwise --help` fails, ensure the installation path is in your `$PATH`
-- If API key is invalid, re-run `podwise config set api-key` with a fresh key from podwise.ai
+- If API key is invalid, re-run `podwise config set api_key` with a fresh key from https://web.podwise.ai/settings/developer
 - For full documentation, visit [docs.podwise.ai](https://docs.podwise.ai)

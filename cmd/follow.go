@@ -16,10 +16,10 @@ var followCmd = &cobra.Command{
 	Short: "Follow a podcast by its Podwise URL",
 	Long: `Follow a podcast by its Podwise URL.
 
-The podcast-url must be a Podwise podcast URL, e.g. https://podwise.ai/dashboard/podcasts/386.
+The podcast-url must be a Podwise podcast URL, e.g. https://web.podwise.ai/podcasts/386.
 
 Following a podcast you already follow succeeds silently (idempotent).`,
-	Example: `  podwise follow https://podwise.ai/dashboard/podcasts/386`,
+	Example: `  podwise follow https://web.podwise.ai/podcasts/386`,
 	Args:    cobra.ExactArgs(1),
 	RunE:    runFollow,
 }

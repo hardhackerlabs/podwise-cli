@@ -84,7 +84,7 @@ func (r *PodcastEpisodesResult) FormatJSON() ([]byte, error) {
 		items = append(items, PodcastEpisodeJSON{
 			Title:       ep.Title,
 			PublishDate: time.Unix(ep.PublishTime, 0).Format("2006-01-02"),
-			EpisodeURL:  fmt.Sprintf("https://podwise.ai/dashboard/episodes/%d", ep.Seq),
+			EpisodeURL:  episode.BuildEpisodeURL(ep.Seq),
 			Duration:    &duration,
 			Language:    ep.Language,
 			Processed:   ep.Transcribed,

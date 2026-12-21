@@ -16,10 +16,10 @@ var unfollowCmd = &cobra.Command{
 	Short: "Unfollow a podcast by its Podwise URL",
 	Long: `Unfollow a podcast by its Podwise URL.
 
-The podcast-url must be a Podwise podcast URL, e.g. https://podwise.ai/dashboard/podcasts/386.
+The podcast-url must be a Podwise podcast URL, e.g. https://web.podwise.ai/podcasts/386.
 
 Unfollowing a podcast you do not currently follow succeeds silently (idempotent).`,
-	Example: `  podwise unfollow https://podwise.ai/dashboard/podcasts/386`,
+	Example: `  podwise unfollow https://web.podwise.ai/podcasts/386`,
 	Args:    cobra.ExactArgs(1),
 	RunE:    runUnfollow,
 }
