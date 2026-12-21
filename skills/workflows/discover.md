@@ -114,7 +114,7 @@ podwise get summary {episode-url}
 For show candidates: use `drill` to get a recent episode URL for that show, then fetch its summary:
 
 ```bash
-podwise drill https://podwise.ai/dashboard/podcasts/{id} --latest 7 --json
+podwise drill https://web.podwise.ai/podcasts/{id} --latest 7 --json
 podwise get summary {episode-url}
 ```
 
@@ -146,7 +146,7 @@ For each recommended podcast (up to 4):
 
 Why for you: {one sentence connecting this show to a specific thing in the user's taste profile or stated interests.}
 
-Follow now: `podwise follow https://podwise.ai/dashboard/podcasts/{id}`
+Follow now: `podwise follow https://web.podwise.ai/podcasts/{id}`
 
 ---
 

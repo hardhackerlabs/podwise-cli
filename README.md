@@ -97,7 +97,7 @@ podwise search podcast "Lex Fridman"
 
 ```bash
 # Podwise episode URL (Recommended)
-podwise process https://podwise.ai/dashboard/episodes/7360326
+podwise process https://web.podwise.ai/episodes/7360326
 
 # 小宇宙 episode URL 
 podwise process https://www.xiaoyuzhoufm.com/episode/abc123
@@ -113,7 +113,7 @@ podwise process ./episode.mp3
 
 ```bash
 # Get summary
-podwise get summary https://podwise.ai/dashboard/episodes/7360326
+podwise get summary https://web.podwise.ai/episodes/7360326
 
 # Get transcript
 podwise get transcript <episode-url>

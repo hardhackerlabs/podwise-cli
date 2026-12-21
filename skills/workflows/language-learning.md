@@ -32,7 +32,7 @@ Look for `taste.md` in the current working directory.
 
 The user may provide the episode as:
 
-- A Podwise episode URL: `https://podwise.ai/dashboard/episodes/{id}`
+- A Podwise episode URL: `https://web.podwise.ai/episodes/{id}`
 - A YouTube or Xiaoyuzhou URL
 - A local audio or video file path
 - An episode title or keyword — search first:

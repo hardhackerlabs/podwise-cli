@@ -72,8 +72,8 @@ podwise list podcasts --json --latest 14
 List recent episodes for a specific podcast by its Podwise URL.
 
 ```bash
-podwise drill https://podwise.ai/dashboard/podcasts/{id} --json
-podwise drill https://podwise.ai/dashboard/podcasts/{id} --latest 7 --json
+podwise drill https://web.podwise.ai/podcasts/{id} --json
+podwise drill https://web.podwise.ai/podcasts/{id} --latest 7 --json
 ```
 
 Use `drill` when the user wants to explore a specific show's back catalogue rather than their full followed feed.
@@ -85,8 +85,8 @@ Use `drill` when the user wants to explore a specific show's back catalogue rath
 Manage podcast subscriptions. Both commands are idempotent.
 
 ```bash
-podwise follow https://podwise.ai/dashboard/podcasts/{id}
-podwise unfollow https://podwise.ai/dashboard/podcasts/{id}
+podwise follow https://web.podwise.ai/podcasts/{id}
+podwise unfollow https://web.podwise.ai/podcasts/{id}
 ```
 
 ---
@@ -131,7 +131,7 @@ Submit an episode, video, or local file for AI processing.
 
 ```bash
 # Podwise episode URL
-podwise process https://podwise.ai/dashboard/episodes/7360326
+podwise process https://web.podwise.ai/episodes/7360326
 
 # YouTube
 podwise process https://www.youtube.com/watch?v=d0-Gn_Bxf8s
@@ -224,18 +224,18 @@ List and export **user-saved clips** for a Podwise episode.
 
 ```bash
 # List ready clips — default is markdown-style text; use --json for parsing
-podwise clip list https://podwise.ai/dashboard/episodes/7360326
-podwise clip list https://podwise.ai/dashboard/episodes/7360326 --json
+podwise clip list https://web.podwise.ai/episodes/7360326
+podwise clip list https://web.podwise.ai/episodes/7360326 --json
 
 # Download server-built Markdown for all ready clips
-podwise clip export markdown https://podwise.ai/dashboard/episodes/7360326
+podwise clip export markdown https://web.podwise.ai/episodes/7360326
 
 # Same Markdown as above, then save into Obsidian vault
-podwise clip export obsidian https://podwise.ai/dashboard/episodes/7360326
+podwise clip export obsidian https://web.podwise.ai/episodes/7360326
 
 # Send ready clips to Readwise / Notion (requires tokens and integration in Podwise settings)
-podwise clip export readwise https://podwise.ai/dashboard/episodes/7360326
-podwise clip export notion https://podwise.ai/dashboard/episodes/7360326
+podwise clip export readwise https://web.podwise.ai/episodes/7360326
+podwise clip export notion https://web.podwise.ai/episodes/7360326
 ```
 
 ---

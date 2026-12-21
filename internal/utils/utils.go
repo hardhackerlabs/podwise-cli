@@ -62,3 +62,14 @@ func BoolToYesNo(b bool) string {
 	}
 	return "No"
 }
+
+// IsPodwiseHost reports whether host is a recognised Podwise web host (case-insensitive).
+func IsPodwiseHost(host string) bool {
+	switch strings.ToLower(host) {
+	case "web.podwise.ai", "beta-web.podwise.ai",
+		"app.podwise.ai", "beta-app.podwise.ai",
+		"podwise.ai", "beta.podwise.ai":
+		return true
+	}
+	return false
+}

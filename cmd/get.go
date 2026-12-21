@@ -16,13 +16,13 @@ var getCmd = &cobra.Command{
 	Use:   "get <subcommand>",
 	Short: "Fetch AI-generated content for a podcast episode or YouTube video",
 	Long:  "Fetch AI-generated content (transcript, summary, chapters, Q&A, mind map, highlights, keywords) for a podcast episode or YouTube video via the podwise.ai API.",
-	Example: `  podwise get transcript https://podwise.ai/dashboard/episodes/7360326
-  podwise get summary    https://podwise.ai/dashboard/episodes/7360326
-  podwise get qa         https://podwise.ai/dashboard/episodes/7360326
-  podwise get chapters   https://podwise.ai/dashboard/episodes/7360326
-  podwise get mindmap    https://podwise.ai/dashboard/episodes/7360326
-  podwise get highlights https://podwise.ai/dashboard/episodes/7360326
-  podwise get keywords   https://podwise.ai/dashboard/episodes/7360326`,
+	Example: `  podwise get transcript https://web.podwise.ai/episodes/7360326
+  podwise get summary    https://web.podwise.ai/episodes/7360326
+  podwise get qa         https://web.podwise.ai/episodes/7360326
+  podwise get chapters   https://web.podwise.ai/episodes/7360326
+  podwise get mindmap    https://web.podwise.ai/episodes/7360326
+  podwise get highlights https://web.podwise.ai/episodes/7360326
+  podwise get keywords   https://web.podwise.ai/episodes/7360326`,
 }
 
 // forceRefresh, when true, bypasses the cache for any get subcommand
@@ -40,7 +40,7 @@ var getTranscriptCmd = &cobra.Command{
 	Use:     "transcript <episode-url>",
 	Short:   "Print the full transcript with timestamps and speaker labels",
 	Long:    "Print the full AI-generated transcript of a podcast episode or YouTube video. Each line includes a timestamp; speaker names are shown when available.",
-	Example: `  podwise get transcript https://podwise.ai/dashboard/episodes/7360326`,
+	Example: `  podwise get transcript https://web.podwise.ai/episodes/7360326`,
 	Args:    cobra.ExactArgs(1),
 	RunE:    runGetTranscript,
 }
@@ -50,7 +50,7 @@ var getSummaryCmd = &cobra.Command{
 	Use:     "summary <episode-url>",
 	Short:   "Print the AI-generated summary and key takeaways",
 	Long:    "Print the AI-generated summary of a podcast episode or YouTube video, followed by a numbered list of key takeaways.",
-	Example: `  podwise get summary https://podwise.ai/dashboard/episodes/7360326`,
+	Example: `  podwise get summary https://web.podwise.ai/episodes/7360326`,
 	Args:    cobra.ExactArgs(1),
 	RunE:    runGetSummary,
 }
@@ -60,7 +60,7 @@ var getQACmd = &cobra.Command{
 	Use:     "qa <episode-url>",
 	Short:   "Print AI-extracted Q&A pairs with optional speaker attribution",
 	Long:    "Print the question-and-answer pairs extracted by AI from a podcast episode or YouTube video. Speaker names are shown alongside each question and answer when available.",
-	Example: `  podwise get qa https://podwise.ai/dashboard/episodes/7360326`,
+	Example: `  podwise get qa https://web.podwise.ai/episodes/7360326`,
 	Args:    cobra.ExactArgs(1),
 	RunE:    runGetQA,
 }
@@ -70,7 +70,7 @@ var getChaptersCmd = &cobra.Command{
 	Use:     "chapters <episode-url>",
 	Short:   "Print the AI-generated chapter breakdown with timestamps",
 	Long:    "Print the time-stamped chapter breakdown of a podcast episode or YouTube video. Each chapter includes a title and a short summary; chapters containing ads are labeled [ad].",
-	Example: `  podwise get chapters https://podwise.ai/dashboard/episodes/7360326`,
+	Example: `  podwise get chapters https://web.podwise.ai/episodes/7360326`,
 	Args:    cobra.ExactArgs(1),
 	RunE:    runGetChapters,
 }
@@ -80,7 +80,7 @@ var getMindmapCmd = &cobra.Command{
 	Use:     "mindmap <episode-url>",
 	Short:   "Print the AI-generated mind map in Markdown format",
 	Long:    "Print an AI-generated mind map of the key topics in a podcast episode or YouTube video, formatted as a Markdown outline.",
-	Example: `  podwise get mindmap https://podwise.ai/dashboard/episodes/7360326`,
+	Example: `  podwise get mindmap https://web.podwise.ai/episodes/7360326`,
 	Args:    cobra.ExactArgs(1),
 	RunE:    runGetMindmap,
 }
@@ -90,7 +90,7 @@ var getHighlightsCmd = &cobra.Command{
 	Use:     "highlights <episode-url>",
 	Short:   "Print AI-extracted notable highlights with timestamps",
 	Long:    "Print the notable moments extracted by AI from a podcast episode or YouTube video, each with a timestamp.",
-	Example: `  podwise get highlights https://podwise.ai/dashboard/episodes/7360326`,
+	Example: `  podwise get highlights https://web.podwise.ai/episodes/7360326`,
 	Args:    cobra.ExactArgs(1),
 	RunE:    runGetHighlights,
 }
@@ -100,7 +100,7 @@ var getKeywordsCmd = &cobra.Command{
 	Use:     "keywords <episode-url>",
 	Short:   "Print AI-extracted topic keywords with descriptions",
 	Long:    "Print the key topics extracted by AI from a podcast episode or YouTube video. Each keyword is accompanied by a short description.",
-	Example: `  podwise get keywords https://podwise.ai/dashboard/episodes/7360326`,
+	Example: `  podwise get keywords https://web.podwise.ai/episodes/7360326`,
 	Args:    cobra.ExactArgs(1),
 	RunE:    runGetKeywords,
 }

@@ -50,7 +50,7 @@ func runMCP(cmd *cobra.Command, args []string) error {
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "get_transcript",
-		Description: "Get the full AI-generated transcript of a processed episode. Requires a Podwise episode URL (https://podwise.ai/dashboard/episodes/<id>). Use 'lang' to get the translated transcript (Chinese, Traditional-Chinese, English, Japanese, Korean).",
+		Description: "Get the full AI-generated transcript of a processed episode. Requires a Podwise episode URL (https://web.podwise.ai/episodes/<id>). Use 'lang' to get the translated transcript (Chinese, Traditional-Chinese, English, Japanese, Korean).",
 	}, mcpGetTranscript)
 
 	mcp.AddTool(server, &mcp.Tool{
@@ -85,17 +85,17 @@ func runMCP(cmd *cobra.Command, args []string) error {
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "drill",
-		Description: "Drill into a specific podcast and list its recent episodes within a date range, sorted by publish time (newest first). Requires a Podwise podcast URL (https://podwise.ai/dashboard/podcasts/<id>).",
+		Description: "Drill into a specific podcast and list its recent episodes within a date range, sorted by publish time (newest first). Requires a Podwise podcast URL (https://web.podwise.ai/podcasts/<id>).",
 	}, mcpDrill)
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "follow",
-		Description: "Follow a podcast by its Podwise URL. The operation is idempotent — following an already-followed podcast succeeds silently. Requires a Podwise podcast URL (https://podwise.ai/dashboard/podcasts/<id>).",
+		Description: "Follow a podcast by its Podwise URL. The operation is idempotent — following an already-followed podcast succeeds silently. Requires a Podwise podcast URL (https://web.podwise.ai/podcasts/<id>).",
 	}, mcpFollow)
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "unfollow",
-		Description: "Unfollow a podcast by its Podwise URL. The operation is idempotent — unfollowing a podcast you do not follow succeeds silently. Requires a Podwise podcast URL (https://podwise.ai/dashboard/podcasts/<id>).",
+		Description: "Unfollow a podcast by its Podwise URL. The operation is idempotent — unfollowing a podcast you do not follow succeeds silently. Requires a Podwise podcast URL (https://web.podwise.ai/podcasts/<id>).",
 	}, mcpUnfollow)
 
 	mcp.AddTool(server, &mcp.Tool{
@@ -320,7 +320,7 @@ func mcpProcess(ctx context.Context, req *mcp.CallToolRequest, in mcpProcessInpu
 // ─── Tool: get_transcript ─────────────────────────────────────────────────────
 
 type mcpGetTranscriptInput struct {
-	EpisodeURL string `json:"episode_url"          jsonschema:"Podwise episode URL (https://podwise.ai/dashboard/episodes/<id>)"`
+	EpisodeURL string `json:"episode_url"          jsonschema:"Podwise episode URL (https://web.podwise.ai/episodes/<id>)"`
 	Format     string `json:"format,omitempty"     jsonschema:"output format: text (default), srt, or vtt"`
 	Seconds    bool   `json:"seconds,omitempty"    jsonschema:"show timestamps as seconds instead of hh:mm:ss"`
 	Lang       string `json:"lang,omitempty"       jsonschema:"return the translated transcript in this language: Chinese, Traditional-Chinese, English, Japanese, Korean"`
@@ -352,7 +352,7 @@ func mcpGetTranscript(ctx context.Context, req *mcp.CallToolRequest, in mcpGetTr
 // ─── Tool: get_summary ────────────────────────────────────────────────────────
 
 type mcpEpisodeInput struct {
-	EpisodeURL string `json:"episode_url"    jsonschema:"Podwise episode URL (https://podwise.ai/dashboard/episodes/<id>)"`
+	EpisodeURL string `json:"episode_url"    jsonschema:"Podwise episode URL (https://web.podwise.ai/episodes/<id>)"`
 	Lang       string `json:"lang,omitempty" jsonschema:"return the translated version in this language: Chinese, Traditional-Chinese, English, Japanese, Korean"`
 }
 
@@ -441,7 +441,7 @@ func mcpGetKeywords(ctx context.Context, req *mcp.CallToolRequest, in mcpEpisode
 // ─── Tool: drill ──────────────────────────────────────────────────────────────
 
 type mcpDrillInput struct {
-	PodcastURL string `json:"podcast_url"      jsonschema:"Podwise podcast URL (https://podwise.ai/dashboard/podcasts/<id>)"`
+	PodcastURL string `json:"podcast_url"      jsonschema:"Podwise podcast URL (https://web.podwise.ai/podcasts/<id>)"`
 	Latest     int    `json:"latest,omitempty" jsonschema:"look back N days ending today (1-365, default 30)"`
 }
 
@@ -480,7 +480,7 @@ func mcpDrill(ctx context.Context, req *mcp.CallToolRequest, in mcpDrillInput) (
 // ─── Tool: follow ─────────────────────────────────────────────────────────────
 
 type mcpPodcastInput struct {
-	PodcastURL string `json:"podcast_url" jsonschema:"Podwise podcast URL (https://podwise.ai/dashboard/podcasts/<id>)"`
+	PodcastURL string `json:"podcast_url" jsonschema:"Podwise podcast URL (https://web.podwise.ai/podcasts/<id>)"`
 }
 
 func mcpFollow(ctx context.Context, req *mcp.CallToolRequest, in mcpPodcastInput) (*mcp.CallToolResult, any, error) {

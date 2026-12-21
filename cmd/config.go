@@ -18,7 +18,7 @@ To get started, set your API key:
   podwise config set api_key <your-api-key>
 
 You can create or find your API key at:
-  https://podwise.ai/dashboard/settings/developer
+  https://web.podwise.ai/settings/developer
 
 Use "podwise config show" to verify your current configuration.`,
 }
@@ -86,7 +86,7 @@ Available keys:
                 (default: dark)
 
 To create or find your API key, visit:
-  https://podwise.ai/dashboard/settings/developer
+  https://web.podwise.ai/settings/developer
 
 Examples:
   podwise config set api_key sk-xxxx

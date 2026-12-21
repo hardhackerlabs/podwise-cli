@@ -27,7 +27,7 @@ func TestCLIAuthBrowserURL(t *testing.T) {
 		{
 			name:       "default podwise URL",
 			apiBaseURL: "https://app.podwise.ai/api",
-			want:       "https://podwise.ai/auth/cli?confirm_code=abc123",
+			want:       "https://app.podwise.ai/auth/cli?confirm_code=abc123",
 		},
 		{
 			name:       "custom prefixed path",

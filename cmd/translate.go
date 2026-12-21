@@ -26,8 +26,8 @@ then wait until the translation is complete.
 If the translation already exists and is complete, the request is a no-op.
 
 Supported languages: ` + strings.Join(episode.LanguageNames(), ", "),
-	Example: `  podwise translate https://podwise.ai/dashboard/episodes/7360326 --lang Chinese
-  podwise translate https://podwise.ai/dashboard/episodes/7360326 --lang Japanese`,
+	Example: `  podwise translate https://web.podwise.ai/episodes/7360326 --lang Chinese
+  podwise translate https://web.podwise.ai/episodes/7360326 --lang Japanese`,
 	Args: cobra.ExactArgs(1),
 	RunE: runTranslate,
 }

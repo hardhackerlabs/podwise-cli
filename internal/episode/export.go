@@ -89,15 +89,15 @@ func formatNotionError(err error) error {
 
 	switch apiErr.ErrCode {
 	case "not_connected":
-		return fmt.Errorf("notion is not connected: connect via Podwise settings at https://podwise.ai/dashboard/settings")
+		return fmt.Errorf("notion is not connected: connect via Podwise connections at https://web.podwise.ai/connections")
 	case "not_configured":
-		return fmt.Errorf("notion database is not configured: configure via Podwise settings at https://podwise.ai/dashboard/settings")
+		return fmt.Errorf("notion database is not configured: configure via Podwise connections at https://web.podwise.ai/connections")
 	case "property_not_exists":
 		return fmt.Errorf("required property missing from notion database: %s", apiErr.Message)
 	case "unauthorized":
-		return fmt.Errorf("notion authentication failed: reconnect via Podwise settings at https://podwise.ai/dashboard/settings")
+		return fmt.Errorf("notion authentication failed: reconnect via Podwise connections at https://web.podwise.ai/connections")
 	case "database_not_found":
-		return fmt.Errorf("notion database not found: reconfigure via Podwise settings at https://podwise.ai/dashboard/settings")
+		return fmt.Errorf("notion database not found: reconfigure via Podwise connections at https://web.podwise.ai/connections")
 	case "rate_limited":
 		return fmt.Errorf("notion API rate limit exceeded: please try again later")
 	case "notion_error":
@@ -186,9 +186,9 @@ func formatReadwiseError(err error) error {
 
 	switch apiErr.ErrCode {
 	case "not_connected":
-		return fmt.Errorf("readwise is not connected: configure API token via Podwise settings at https://podwise.ai/dashboard/settings")
+		return fmt.Errorf("readwise is not connected: configure API token via Podwise connections at https://web.podwise.ai/connections")
 	case "unauthorized":
-		return fmt.Errorf("readwise authentication failed: reconfigure API token via Podwise settings at https://podwise.ai/dashboard/settings")
+		return fmt.Errorf("readwise authentication failed: reconfigure API token via Podwise connections at https://web.podwise.ai/connections")
 	case "readwise_error":
 		return fmt.Errorf("readwise API error: %s", apiErr.Message)
 	default:
