@@ -177,14 +177,30 @@ func cliBrowserAuthURL(apiBaseURL, confirmCode string) (string, error) {
 		return "", fmt.Errorf("invalid API base URL: %w", err)
 	}
 
-	basePath := strings.TrimSuffix(strings.TrimSuffix(u.Path, "/"), "/api")
-	pageURL := &url.URL{
-		Scheme: u.Scheme,
-		Host:   u.Host,
-		Path:   strings.TrimRight(basePath, "/") + "/auth/cli",
-	}
-	if pageURL.Path == "/auth/cli" || pageURL.Path == "auth/cli" {
-		pageURL.Path = "/auth/cli"
+	var pageURL *url.URL
+	switch strings.ToLower(u.Host) {
+	case "app.podwise.ai", "podwise.ai":
+		pageURL = &url.URL{
+			Scheme: "https",
+			Host:   "web.podwise.ai",
+			Path:   "/auth/cli",
+		}
+	case "beta-app.podwise.ai", "beta.podwise.ai":
+		pageURL = &url.URL{
+			Scheme: "https",
+			Host:   "beta-web.podwise.ai",
+			Path:   "/auth/cli",
+		}
+	default:
+		basePath := strings.TrimSuffix(strings.TrimSuffix(u.Path, "/"), "/api")
+		pageURL = &url.URL{
+			Scheme: u.Scheme,
+			Host:   u.Host,
+			Path:   strings.TrimRight(basePath, "/") + "/auth/cli",
+		}
+		if pageURL.Path == "/auth/cli" || pageURL.Path == "auth/cli" {
+			pageURL.Path = "/auth/cli"
+		}
 	}
 
 	query := url.Values{}

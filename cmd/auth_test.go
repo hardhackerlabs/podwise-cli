@@ -25,9 +25,29 @@ func TestCLIAuthBrowserURL(t *testing.T) {
 		want       string
 	}{
 		{
-			name:       "default podwise URL",
+			name:       "default podwise API URL maps to web.podwise.ai",
 			apiBaseURL: "https://app.podwise.ai/api",
-			want:       "https://app.podwise.ai/auth/cli?confirm_code=abc123",
+			want:       "https://web.podwise.ai/auth/cli?confirm_code=abc123",
+		},
+		{
+			name:       "legacy podwise.ai API URL maps to web.podwise.ai",
+			apiBaseURL: "https://podwise.ai/api",
+			want:       "https://web.podwise.ai/auth/cli?confirm_code=abc123",
+		},
+		{
+			name:       "beta-app.podwise.ai API URL maps to beta-web.podwise.ai",
+			apiBaseURL: "https://beta-app.podwise.ai/api",
+			want:       "https://beta-web.podwise.ai/auth/cli?confirm_code=abc123",
+		},
+		{
+			name:       "legacy beta.podwise.ai API URL maps to beta-web.podwise.ai",
+			apiBaseURL: "https://beta.podwise.ai/api",
+			want:       "https://beta-web.podwise.ai/auth/cli?confirm_code=abc123",
+		},
+		{
+			name:       "localhost custom base URL keeps same origin",
+			apiBaseURL: "http://localhost:3000/api",
+			want:       "http://localhost:3000/auth/cli?confirm_code=abc123",
 		},
 		{
 			name:       "custom prefixed path",
